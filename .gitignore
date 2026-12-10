@@ -15,3 +15,6 @@ __pycache__/
 # local env / secrets
 .env
 .env.*
+
+# claude code local settings (may hold tokens) — keep skills/specify tracked
+.claude/settings.local.json
