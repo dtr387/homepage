@@ -1,0 +1,10 @@
+.git
+.gitignore
+.DS_Store
+README.md
+tools/
+__pycache__/
+*.pyc
+homepage
+fly.toml
+render.yaml

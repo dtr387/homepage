@@ -1,0 +1,27 @@
+# Fly.io deployment config. Run `fly launch` once to create the app (it will
+# set/confirm `app` and `primary_region`), then `fly deploy` to ship updates.
+# Machines auto-stop when idle and auto-start on request, so a personal site
+# costs little to nothing to run.
+
+app = "dtr387-homepage"       # change to your chosen, globally-unique app name
+primary_region = "sea"         # pick a region near you: fly platform regions
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

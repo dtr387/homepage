@@ -1,0 +1,29 @@
+{
+  "name": "Dawson",
+  "tagline": "Software Engineer",
+  "location": "",
+  "email": "",
+  "summary": "TODO: Write a short about-me paragraph here — who you are, what you build, and what you're into. This text shows on the home page, so make it count.",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/dtr387" }
+  ],
+  "skills": ["Go", "Python", "TypeScript", "React", "Three.js"],
+  "experience": [
+    {
+      "role": "TODO: Your role",
+      "org": "TODO: Company / project",
+      "period": "2024 — Present",
+      "details": [
+        "TODO: A concrete thing you did and its impact.",
+        "TODO: Another accomplishment."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "credential": "TODO: Degree / program",
+      "org": "TODO: School",
+      "period": "YYYY — YYYY"
+    }
+  ]
+}

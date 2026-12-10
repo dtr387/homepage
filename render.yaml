@@ -1,0 +1,14 @@
+# Render deployment (alternative to Fly). Connect this repo in the Render
+# dashboard, or use render.yaml Blueprints. The free plan sleeps on inactivity
+# (expect a cold start on the first request after idle).
+
+services:
+  - type: web
+    name: homepage
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"

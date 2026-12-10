@@ -1,0 +1,20 @@
+{{define "title"}}Projects — {{.Profile.Name}}{{end}}
+{{define "content"}}
+<section class="block">
+  <h1>Projects</h1>
+  <p class="muted">Things I'm building. Each links out to a live subpage or its source on GitHub.</p>
+  <div class="cards">
+    {{range .Projects}}
+    <article class="card">
+      <h3><a href="{{.URL}}">{{.Title}}</a></h3>
+      {{if .Status}}<span class="status status-{{.Status}}">{{.Status}}</span>{{end}}
+      <p>{{.Description}}</p>
+      {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
+      {{if .Repo}}<p class="repo"><a href="https://github.com/{{.Repo}}">{{.Repo}}</a></p>{{end}}
+    </article>
+    {{else}}
+    <p>No projects yet.</p>
+    {{end}}
+  </div>
+</section>
+{{end}}
