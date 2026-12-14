@@ -72,7 +72,8 @@ type Project struct {
 	Title       string   `json:"title"`
 	Description string   `json:"description"`
 	URL         string   `json:"url"`
-	Repo        string   `json:"repo"` // optional "owner/name" for GitHub metadata sync
+	Cover       string   `json:"cover"` // optional cover image path, e.g. /static/images/foo.jpg; empty = no cover
+	Repo        string   `json:"repo"`  // optional "owner/name" for GitHub metadata sync
 	Tags        []string `json:"tags"`
 	Status      string   `json:"status"`
 	Featured    bool     `json:"featured"`
@@ -164,8 +165,8 @@ func (s *Site) Routes() http.Handler {
 		_, _ = w.Write([]byte("ok"))
 	})
 	mux.HandleFunc("GET /projects", s.handleProjects)
-	mux.HandleFunc("GET /{$}", s.handleHome)   // exactly "/"
-	mux.HandleFunc("GET /", s.handleNotFound)  // everything else
+	mux.HandleFunc("GET /{$}", s.handleHome)  // exactly "/"
+	mux.HandleFunc("GET /", s.handleNotFound) // everything else
 
 	return securityHeaders(logRequests(mux))
 }

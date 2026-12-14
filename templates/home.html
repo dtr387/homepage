@@ -52,11 +52,14 @@
   <h2>Featured projects</h2>
   <div class="cards">
     {{range .Featured}}
-    <article class="card">
-      <h3><a href="{{.URL}}">{{.Title}}</a></h3>
-      <p>{{.Description}}</p>
-      {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
-    </article>
+    <a class="card" href="{{.URL}}">
+      {{if .Cover}}<img class="card-cover" src="{{.Cover}}" alt="" loading="lazy">{{end}}
+      <div class="card-body">
+        <h3>{{.Title}}</h3>
+        <p>{{.Description}}</p>
+        {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
+      </div>
+    </a>
     {{end}}
   </div>
   <p><a class="link-more" href="/projects">All projects →</a></p>

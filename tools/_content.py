@@ -22,7 +22,7 @@ PROJECTS = CONTENT / "projects.json"
 
 # Allowed keys (keep in sync with the Go structs in internal/site/site.go).
 PROJECT_FIELDS = {
-    "slug", "title", "description", "url", "repo", "tags", "status", "featured",
+    "slug", "title", "description", "url", "cover", "repo", "tags", "status", "featured",
 }
 PROFILE_FIELDS = {
     "name", "tagline", "location", "email", "summary", "links",

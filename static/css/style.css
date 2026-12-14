@@ -142,16 +142,19 @@ h3 { font-size: 1.05rem; margin: 0; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: .6rem 0 0; }
 .tag { background: var(--tag-bg); color: var(--accent-strong); padding: 4px 12px; border-radius: 999px; font-size: .82rem; }
 
-/* cards (projects) — grid fills the wider container */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+/* cards (projects) — grid fills the wider container; each card is a single link */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; align-items: start; }
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 22px; box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease;
+  display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow); color: var(--text); text-decoration: none;
+  transition: transform .12s ease, border-color .12s ease;
 }
-.card:hover { transform: translateY(-2px); border-color: var(--accent); }
-.card h3 a { color: var(--text); }
+.card:hover { transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-cover { width: 100%; height: auto; display: block; }
+.card-body { padding: 22px; }
+.card h3 { color: var(--text); margin: 0; }
 .card p { color: var(--muted); margin: .6rem 0; }
-.card .repo { font-size: .85rem; }
 .link-more { display: inline-block; margin-top: 16px; font-weight: 600; }
 
 /* status badges */

@@ -1,17 +1,17 @@
 <!--
 SYNC IMPACT REPORT
-Version change: 1.0.0 → 1.1.0
-Bump rationale: Principle III refined to proportional documentation — full change
-  document for completed projects / major changes, a lighter completion summary
-  for small changes, and every feature documents the overall finished changes and
-  what changed since the last spec. MINOR: materially expanded guidance; no
-  principle removed or redefined.
+Version change: 1.1.0 → 1.2.0
+Bump rationale: Added Principle VI (Provided Materials Are Used As-Is) — the system
+  never generates images and never edits owner-provided materials; unsuitable
+  assets are reported, not altered. MINOR: a new principle added; none removed or
+  redefined. (Prior 1.1.0 refined Principle III to proportional documentation.)
 Principles defined:
   - I. Spec-First Development (NON-NEGOTIABLE)
   - II. Mandatory Review Loop
   - III. Proportional Change Documentation (NON-NEGOTIABLE)
   - IV. Self-Documenting Code
   - V. Preserve Intent — Ask Before Repurposing
+  - VI. Provided Materials Are Used As-Is (NON-NEGOTIABLE)
 Added sections: Core Principles; Technical Constraints; Development Workflow; Governance
 Removed sections: none
 Templates reviewed for consistency:
@@ -99,6 +99,19 @@ an incidental side effect of implementing something else.
 Rationale: callers depend on documented intent; repurposing silently breaks
 assumptions elsewhere in the system.
 
+### VI. Provided Materials Are Used As-Is (NON-NEGOTIABLE)
+
+The system MUST NOT generate images, and MUST NOT edit materials the owner
+provides — no cropping, resizing, retouching, recoloring, format conversion, or
+any other alteration of a provided image or asset. Provided materials are
+displayed or used exactly as given. If a provided asset is unsuitable (for
+example, too large, wrong aspect ratio, or wrong format), the system MUST report
+that to the owner and let them replace or resize it — it never alters the asset
+itself.
+
+Rationale: the owner controls their own creative and visual materials; automated
+generation or editing risks misrepresenting or degrading them without consent.
+
 ## Technical Constraints
 
 These reflect how `homepage` is built today; changing them is a constitutional
@@ -153,4 +166,4 @@ document disagree, this document governs until deliberately reconciled.
   principles. Violations are either fixed or explicitly justified in the plan's
   Complexity Tracking before a push.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 1.2.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-14

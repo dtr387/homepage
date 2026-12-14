@@ -5,13 +5,15 @@
   <p class="muted">Things I'm building. Each links out to a live subpage or its source on GitHub.</p>
   <div class="cards">
     {{range .Projects}}
-    <article class="card">
-      <h3><a href="{{.URL}}">{{.Title}}</a></h3>
-      {{if .Status}}<span class="status status-{{.Status}}">{{.Status}}</span>{{end}}
-      <p>{{.Description}}</p>
-      {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
-      {{if .Repo}}<p class="repo"><a href="https://github.com/{{.Repo}}">{{.Repo}}</a></p>{{end}}
-    </article>
+    <a class="card" href="{{.URL}}">
+      {{if .Cover}}<img class="card-cover" src="{{.Cover}}" alt="" loading="lazy">{{end}}
+      <div class="card-body">
+        <h3>{{.Title}}</h3>
+        {{if .Status}}<span class="status status-{{.Status}}">{{.Status}}</span>{{end}}
+        <p>{{.Description}}</p>
+        {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
+      </div>
+    </a>
     {{else}}
     <p>No projects yet.</p>
     {{end}}

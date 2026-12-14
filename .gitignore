@@ -19,5 +19,9 @@ __pycache__/
 # claude code local settings (may hold tokens) — keep skills/specify tracked
 .claude/settings.local.json
 
-# large/raw content assets not meant for the repo or the binary (out of scope)
+# content/ is an image drop-zone for source art; served copies live in static/images/.
+# Keep raw source images out of the repo and the binary (only JSON is embedded).
 content/*.png
+content/*.jpg
+content/*.jpeg
+content/*.webp

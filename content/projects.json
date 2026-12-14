@@ -8,6 +8,16 @@
       "tags": ["TypeScript", "React", "Three.js"],
       "status": "active",
       "featured": true
+    },
+    {
+      "slug": "child-of-light",
+      "title": "Child of Light",
+      "description": "My fiction, published on Royal Road.",
+      "url": "https://www.royalroad.com/fiction/156542/child-of-light",
+      "cover": "/static/images/child-of-light.jpg",
+      "tags": ["Fiction", "Royal Road"],
+      "status": "active",
+      "featured": false
     }
   ]
 }
