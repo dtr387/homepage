@@ -1,8 +1,9 @@
-// Command homepage serves Dawson's personal site: a resume/about page plus a
-// modular index of projects. All assets (templates, static files, content) are
-// embedded into the binary for production, so the deployable artifact is a
-// single self-contained executable. Pass -dev to read those files from disk
-// instead, which enables live editing without recompiling.
+// Command homepage serves Dawson Rooney's personal site: a spacious landing
+// hero plus an in-page resume/about section and a modular project index. All
+// assets (templates, static files, JSON content) are embedded into the binary
+// for production, so the deployable artifact is a single self-contained
+// executable. Pass -dev to read those files from disk instead, which enables
+// live editing without recompiling.
 package main
 
 import (
@@ -23,7 +24,10 @@ var templatesFS embed.FS
 //go:embed static
 var staticFS embed.FS
 
-//go:embed content
+// Only the JSON content is embedded — other files in content/ (e.g. large
+// images) are intentionally excluded from the binary.
+//
+//go:embed content/*.json
 var contentFS embed.FS
 
 func main() {
@@ -31,21 +35,14 @@ func main() {
 	addr := flag.String("addr", defaultAddr(), "address to listen on, e.g. :8080")
 	flag.Parse()
 
-	templates, static, content := assets(*dev)
-
-	app, err := site.New(site.Options{
-		Dev:       *dev,
-		Templates: templates,
-		Static:    static,
-		Content:   content,
-	})
+	handler, err := newHandler(*dev)
 	if err != nil {
 		log.Fatalf("homepage: init failed: %v", err)
 	}
 
 	srv := &http.Server{
 		Addr:              *addr,
-		Handler:           app.Routes(),
+		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
 		WriteTimeout:      30 * time.Second,
 		IdleTimeout:       120 * time.Second,
@@ -55,6 +52,24 @@ func main() {
 	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("homepage: %v", err)
 	}
+}
+
+// newHandler builds the site's HTTP handler from the chosen asset source
+// (embedded assets in production, on-disk in dev). It is kept separate from
+// main so tests can construct the real app from the embedded assets without
+// starting a server.
+func newHandler(dev bool) (http.Handler, error) {
+	templates, static, content := assets(dev)
+	app, err := site.New(site.Options{
+		Dev:       dev,
+		Templates: templates,
+		Static:    static,
+		Content:   content,
+	})
+	if err != nil {
+		return nil, err
+	}
+	return app.Routes(), nil
 }
 
 // assets returns the three filesystems the site reads from. In dev mode they

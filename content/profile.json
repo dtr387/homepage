@@ -1,29 +1,38 @@
 {
-  "name": "Dawson",
-  "tagline": "Software Engineer",
+  "name": "Dawson Rooney",
+  "tagline": "author, game designer, software developer",
   "location": "",
   "email": "",
-  "summary": "TODO: Write a short about-me paragraph here — who you are, what you build, and what you're into. This text shows on the home page, so make it count.",
+  "summary": "",
   "links": [
     { "label": "GitHub", "url": "https://github.com/dtr387" }
   ],
   "skills": ["Go", "Python", "TypeScript", "React", "Three.js"],
   "experience": [
     {
-      "role": "TODO: Your role",
-      "org": "TODO: Company / project",
-      "period": "2024 — Present",
-      "details": [
-        "TODO: A concrete thing you did and its impact.",
-        "TODO: Another accomplishment."
-      ]
+      "role": "Game Design Contractor",
+      "org": "Cryptograph Studios",
+      "period": "2026 — Present",
+      "details": []
+    },
+    {
+      "role": "Software Developer II",
+      "org": "TFL",
+      "period": "2025 — 2026",
+      "details": []
+    },
+    {
+      "role": "Software Developer",
+      "org": "Epic",
+      "period": "2023 — 2025",
+      "details": []
     }
   ],
   "education": [
     {
-      "credential": "TODO: Degree / program",
-      "org": "TODO: School",
-      "period": "YYYY — YYYY"
+      "credential": "Computer Science",
+      "org": "University of Kansas",
+      "period": ""
     }
   ]
 }

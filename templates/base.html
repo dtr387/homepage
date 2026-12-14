@@ -14,19 +14,21 @@
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/">{{.Profile.Name}}</a>
       <ul class="nav-links">
-        <li><a href="/" {{if eq .Nav "home"}}aria-current="page"{{end}}>About</a></li>
+        <li><a href="{{if eq .Nav "home"}}#about{{else}}/#about{{end}}">About</a></li>
         <li><a href="/projects" {{if eq .Nav "projects"}}aria-current="page"{{end}}>Projects</a></li>
         {{range .Profile.Links}}<li><a href="{{.URL}}">{{.Label}}</a></li>{{end}}
       </ul>
     </nav>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
     {{block "content" .}}{{end}}
   </main>
 
-  <footer class="site-footer container">
-    <p>© {{year}} {{.Profile.Name}}. Built with Go.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© {{year}} {{.Profile.Name}}. Built with Go.</p>
+    </div>
   </footer>
 </body>
 </html>

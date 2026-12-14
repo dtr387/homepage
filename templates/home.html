@@ -1,27 +1,54 @@
 {{define "title"}}{{.Profile.Name}} — {{.Profile.Tagline}}{{end}}
 {{define "content"}}
 <section class="hero">
-  <p class="eyebrow">{{.Profile.Tagline}}</p>
-  <h1>{{.Profile.Name}}</h1>
-  {{if .Profile.Location}}<p class="muted">{{.Profile.Location}}</p>{{end}}
-  <p class="summary">{{.Profile.Summary}}</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="/projects">View projects</a>
-    {{range .Profile.Links}}<a class="btn" href="{{.URL}}">{{.Label}}</a>{{end}}
+  <div class="hero-inner">
+    <h1 class="hero-name">{{.Profile.Name}}</h1>
+    <p class="hero-roles">{{.Profile.Tagline}}</p>
+    <a class="hero-scroll" href="#about">About<span aria-hidden="true"> ↓</span></a>
   </div>
 </section>
 
-{{if .Profile.Skills}}
-<section class="block">
-  <h2>Skills</h2>
-  <ul class="tags">
-    {{range .Profile.Skills}}<li class="tag">{{.}}</li>{{end}}
-  </ul>
+<section id="about" class="block resume container">
+  <h2>About</h2>
+  {{if .Profile.Summary}}<p class="summary">{{.Profile.Summary}}</p>{{end}}
+
+  {{if .Profile.Experience}}
+  <h3 class="resume-subhead">Experience</h3>
+  <div class="resume-list">
+    {{range .Profile.Experience}}
+    <div class="resume-entry">
+      <div class="resume-period">{{.Period}}</div>
+      <div class="resume-body">
+        <h4>{{.Role}}{{if .Org}} · <span class="muted">{{.Org}}</span>{{end}}</h4>
+        {{if .Details}}<ul class="bullets">{{range .Details}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      </div>
+    </div>
+    {{end}}
+  </div>
+  {{end}}
+
+  {{if .Profile.Education}}
+  <h3 class="resume-subhead">Education</h3>
+  <div class="resume-list">
+    {{range .Profile.Education}}
+    <div class="resume-entry">
+      <div class="resume-period">{{.Period}}</div>
+      <div class="resume-body">
+        <h4>{{.Credential}}{{if .Org}} · <span class="muted">{{.Org}}</span>{{end}}</h4>
+      </div>
+    </div>
+    {{end}}
+  </div>
+  {{end}}
+
+  {{if .Profile.Skills}}
+  <h3 class="resume-subhead">Skills</h3>
+  <ul class="tags">{{range .Profile.Skills}}<li class="tag">{{.}}</li>{{end}}</ul>
+  {{end}}
 </section>
-{{end}}
 
 {{if .Featured}}
-<section class="block">
+<section class="block container">
   <h2>Featured projects</h2>
   <div class="cards">
     {{range .Featured}}
@@ -33,35 +60,6 @@
     {{end}}
   </div>
   <p><a class="link-more" href="/projects">All projects →</a></p>
-</section>
-{{end}}
-
-{{if .Profile.Experience}}
-<section class="block">
-  <h2>Experience</h2>
-  {{range .Profile.Experience}}
-  <div class="entry">
-    <div class="entry-head">
-      <h3>{{.Role}}{{if .Org}} · <span class="muted">{{.Org}}</span>{{end}}</h3>
-      {{if .Period}}<span class="period">{{.Period}}</span>{{end}}
-    </div>
-    {{if .Details}}<ul class="bullets">{{range .Details}}<li>{{.}}</li>{{end}}</ul>{{end}}
-  </div>
-  {{end}}
-</section>
-{{end}}
-
-{{if .Profile.Education}}
-<section class="block">
-  <h2>Education</h2>
-  {{range .Profile.Education}}
-  <div class="entry">
-    <div class="entry-head">
-      <h3>{{.Credential}}{{if .Org}} · <span class="muted">{{.Org}}</span>{{end}}</h3>
-      {{if .Period}}<span class="period">{{.Period}}</span>{{end}}
-    </div>
-  </div>
-  {{end}}
 </section>
 {{end}}
 {{end}}
