@@ -46,7 +46,7 @@ Document order (top to bottom):
 
 | Requirement | Verified by |
 |---|---|
-| FR-002 / FR-010 / FR-012 / SC-002 / SC-008 | "About" control scrolls to `#about` on `/`, and `/#about` from `/projects` |
+| FR-002 / FR-010 / SC-002 | "About" control scrolls to `#about` on `/`, and `/#about` from `/projects` |
 | FR-008 / SC-006 | Hero fills first screen; no resume content above the fold |
 | FR-001 / FR-011 / SC-001 | Wider container + grid on `/` and `/projects` |
 | FR-003 / FR-004 / SC-003 / SC-005 | `#about` renders real experience/education, no `TODO` |

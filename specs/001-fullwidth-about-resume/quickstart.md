@@ -27,7 +27,7 @@ Run these in a browser against `http://localhost:8080`.
 | # | Scenario | Expected (spec ref) |
 |---|---|---|
 | 1 | Load `/` on a desktop window | First screen shows **only** the brief "Dawson Rooney — author, game designer, software developer" and open space; **no** experience/education visible (FR-008, SC-006) |
-| 2 | Click **About** in the nav on `/` | Page smooth-scrolls down to the resume section (`#about`) (FR-002, FR-010, SC-002/SC-008) |
+| 2 | Click **About** in the nav on `/` | Page smooth-scrolls down to the resume section (`#about`) (FR-002, FR-010, SC-002) |
 | 3 | Read the resume section | Experience (Cryptograph Studios, TFL, Epic) + education (University of Kansas, Computer Science) render clearly; **no `TODO`** text (FR-003, FR-004, SC-003/SC-005) |
 | 4 | Resize to a wide (~1440px) window | Content fills more width via grid/columns, not empty margins; prose stays readable (FR-001, FR-011, SC-001) |
 | 5 | Resize to ~400px (phone) | Layout stacks; readable; **no horizontal scroll** of the body (FR-006, SC-004) |

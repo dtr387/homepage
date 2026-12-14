@@ -19,7 +19,7 @@ records the technical decisions that shape Phase 1.
 - **Decision**: `html { scroll-behavior: smooth }`, overridden to `auto` under
   `@media (prefers-reduced-motion: reduce)`. Give the resume section
   `scroll-margin-top` so it isn't hidden behind the sticky header.
-- **Rationale**: Pure CSS satisfies FR-010/FR-012 and the reduced-motion edge
+- **Rationale**: Pure CSS satisfies FR-010 and the reduced-motion edge
   case; no JS.
 - **Alternatives considered**: JS `scrollIntoView` (rejected — more code, must
   still branch on reduced-motion).

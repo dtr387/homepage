@@ -131,7 +131,10 @@ h3 { font-size: 1.05rem; margin: 0; }
 }
 .resume-subhead + .resume-list .resume-entry:first-child { border-top: 0; }
 .resume-period { color: var(--muted); font-size: .95rem; padding-top: .15rem; white-space: nowrap; }
+.resume-body { max-width: var(--measure); }
 .resume-body h4 { margin: 0; font-size: 1.1rem; }
+/* when an entry has no period (e.g. empty graduation year), drop the side column */
+.resume-entry:not(:has(.resume-period)) { grid-template-columns: 1fr; }
 .bullets { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); }
 .bullets li { margin: .3rem 0; }
 

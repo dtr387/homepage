@@ -63,7 +63,7 @@ available before final sign-off.)
 
 Implements spec 001 FR-001…FR-011: a branded, spacious first impression
 (FR-008/FR-009), resume reachable in-page via a scroll control
-(FR-002/FR-010/FR-012), real structured resume content with no placeholders
+(FR-002/FR-010), real structured resume content with no placeholders
 (FR-003/FR-004), no published document or contact PII (FR-005), and active use of
 page width via grid layout while staying readable and responsive
 (FR-001/FR-006/FR-011).

@@ -44,7 +44,7 @@ test suite is generated.
 
 - [X] T003 Replace the green accent palette with a blue/white palette (light + dark CSS variables) in `static/css/style.css`, and verify text/accent contrast meets WCAG AA (FR-009)
 - [X] T004 Add layout scaffolding to `static/css/style.css`: a wider container token (e.g. `--maxw-wide` ≈1200px) alongside a readable prose measure (≈70ch), plus global `scroll-behavior: smooth` with a `@media (prefers-reduced-motion: reduce)` fallback to `auto` (FR-001, FR-006, FR-010)
-- [X] T005 [P] Update `templates/base.html` nav so the "About" control is an in-page anchor — `#about` when `.Nav == "home"`, otherwise `/#about` — keeping the Projects link, professional links, and active-state handling (FR-002, FR-012)
+- [X] T005 [P] Update `templates/base.html` nav so the "About" control is an in-page anchor — `#about` when `.Nav == "home"`, otherwise `/#about` — keeping the Projects link, professional links, and active-state handling (FR-002, FR-010)
 
 **Checkpoint**: Theme + layout tokens + nav anchor ready — story work can begin.
 

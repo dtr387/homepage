@@ -39,6 +39,22 @@ func TestEmbeddedHomeRenders(t *testing.T) {
 	}
 }
 
+// TestEmbeddedStatic confirms the embedded static file route serves CSS.
+func TestEmbeddedStatic(t *testing.T) {
+	h, err := newHandler(false)
+	if err != nil {
+		t.Fatalf("newHandler: %v", err)
+	}
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/static/css/style.css", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET /static/css/style.css = %d, want 200", rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/css") {
+		t.Errorf("content-type = %q, want to contain text/css", ct)
+	}
+}
+
 // TestEmbeddedHealthz confirms the health endpoint works from the embedded build.
 func TestEmbeddedHealthz(t *testing.T) {
 	h, err := newHandler(false)

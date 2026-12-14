@@ -17,7 +17,7 @@
   <div class="resume-list">
     {{range .Profile.Experience}}
     <div class="resume-entry">
-      <div class="resume-period">{{.Period}}</div>
+      {{if .Period}}<div class="resume-period">{{.Period}}</div>{{end}}
       <div class="resume-body">
         <h4>{{.Role}}{{if .Org}} · <span class="muted">{{.Org}}</span>{{end}}</h4>
         {{if .Details}}<ul class="bullets">{{range .Details}}<li>{{.}}</li>{{end}}</ul>{{end}}
@@ -32,7 +32,7 @@
   <div class="resume-list">
     {{range .Profile.Education}}
     <div class="resume-entry">
-      <div class="resume-period">{{.Period}}</div>
+      {{if .Period}}<div class="resume-period">{{.Period}}</div>{{end}}
       <div class="resume-body">
         <h4>{{.Credential}}{{if .Org}} · <span class="muted">{{.Org}}</span>{{end}}</h4>
       </div>
