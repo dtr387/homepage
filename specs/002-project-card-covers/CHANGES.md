@@ -73,3 +73,8 @@ finding I1).
   Royal Road.") because Royal Road blocked an automated synopsis fetch (403) and
   no blurb was supplied. The owner can provide a richer blurb to swap in — not
   fabricated.
+- Review pass (reviewer verdict APPROVE, no security issues): added
+  `aria-label="{title}"` to each card link for a concise accessible name, added a
+  home-featured-card link assertion to `main_test.go`, and corrected the
+  accessible-name note in `research.md`/`contracts/routes.md`. The retained `Repo`
+  field is intentional (data-only, documented in `data-model.md`).

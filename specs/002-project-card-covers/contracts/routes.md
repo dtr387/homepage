@@ -21,7 +21,7 @@ No new routes; covers ride the existing `/static/` file server.
 Each project card is a single block-level link:
 
 ```
-<a class="card" href="{project.url}">
+<a class="card" href="{project.url}" aria-label="{project.title}">
   {if project.cover}<img class="card-cover" src="{project.cover}" alt="" loading="lazy">{/if}
   <h3>{project.title}</h3>
   {if project.status}<span class="status status-{status}">{status}</span>{/if}
@@ -31,7 +31,7 @@ Each project card is a single block-level link:
 ```
 
 - The `<a>` is the whole click target (FR-001); it is keyboard-focusable and
-  activatable by default (FR-002); its accessible name is the title text.
+  activatable by default (FR-002); its accessible name is the title, set via `aria-label`.
 - The cover `<img>` is rendered only when `cover` is non-empty (FR-003/FR-004),
   with `alt=""` (decorative) and `loading="lazy"`.
 - **No interactive element is nested inside the card link** — the former

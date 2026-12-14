@@ -35,6 +35,6 @@ No open `NEEDS CLARIFICATION` after the spec. Technical decisions below.
 
 ## 6. Accessibility of the linked card
 
-- **Decision**: The card link's accessible name comes from the visible title text; the cover `<img>` uses `alt=""` (decorative) to avoid duplicating the title in the link name. Add a visible `:focus-visible` ring on `.card`.
+- **Decision**: Because the card link wraps the whole body, set an explicit `aria-label="{title}"` on the `<a>` so its accessible name is just the title (otherwise the name would be the concatenation of title + status + description + tags); the cover `<img>` uses `alt=""` (decorative). Add a visible `:focus-visible` ring on `.card`.
 - **Rationale**: One clear, non-redundant link name; keyboard users get an obvious focus indicator (FR-002).
 - **Alternatives considered**: `alt="{{.Title}} cover"` (rejected — duplicates the title inside the same link).

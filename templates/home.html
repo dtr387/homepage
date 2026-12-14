@@ -52,7 +52,7 @@
   <h2>Featured projects</h2>
   <div class="cards">
     {{range .Featured}}
-    <a class="card" href="{{.URL}}">
+    <a class="card" href="{{.URL}}" aria-label="{{.Title}}">
       {{if .Cover}}<img class="card-cover" src="{{.Cover}}" alt="" loading="lazy">{{end}}
       <div class="card-body">
         <h3>{{.Title}}</h3>

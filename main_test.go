@@ -29,6 +29,7 @@ func TestEmbeddedHomeRenders(t *testing.T) {
 		`id="about"`,
 		"Cryptograph Studios",
 		"University of Kansas",
+		`<a class="card" href=`, // featured cards are whole-card links
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home page missing %q", want)
