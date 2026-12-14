@@ -4,8 +4,7 @@
       "slug": "charactermap",
       "title": "CharacterMap",
       "description": "A map of character interactions, biases, personal views and descriptions. Built with React, Three.js, and TypeScript.",
-      "url": "https://github.com/dtr387/CharacterMap",
-      "repo": "dtr387/CharacterMap",
+      "url": "https://map.dskrybe.com",
       "tags": ["TypeScript", "React", "Three.js"],
       "status": "active",
       "featured": true
