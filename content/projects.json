@@ -5,6 +5,7 @@
       "title": "CharacterMap",
       "description": "A map of character interactions, biases, personal views and descriptions. Built with React, Three.js, and TypeScript.",
       "url": "https://map.dskrybe.com",
+      "cover": "/static/images/charactermap.jpg",
       "tags": ["TypeScript", "React", "Three.js"],
       "status": "active",
       "featured": true

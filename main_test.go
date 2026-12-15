@@ -70,9 +70,9 @@ func TestEmbeddedHealthz(t *testing.T) {
 }
 
 // TestEmbeddedProjectCards checks the whole-card-link + cover-image behavior:
-// cards are single links, the Child of Light card shows its cover and links to
-// Royal Road, the coverless CharacterMap card has no cover image, the removed
-// repo sub-link is gone, and the cover asset is served.
+// cards are single links, both the Child of Light and CharacterMap cards show
+// their cover and link to their destination, the removed repo sub-link is gone,
+// and the cover assets are served.
 func TestEmbeddedProjectCards(t *testing.T) {
 	h, err := newHandler(false)
 	if err != nil {
@@ -95,22 +95,30 @@ func TestEmbeddedProjectCards(t *testing.T) {
 	if !strings.Contains(body, `class="card-cover" src="/static/images/child-of-light.jpg"`) {
 		t.Error("Child of Light cover image missing")
 	}
-	// Only Child of Light has a cover; CharacterMap must stay coverless.
-	if n := strings.Count(body, "card-cover"); n != 1 {
-		t.Errorf("want exactly 1 cover image on /projects, got %d", n)
+	if !strings.Contains(body, `class="card-cover" src="/static/images/charactermap.jpg"`) {
+		t.Error("CharacterMap cover image missing")
+	}
+	// Both projects now have a cover.
+	if n := strings.Count(body, "card-cover"); n != 2 {
+		t.Errorf("want exactly 2 cover images on /projects, got %d", n)
 	}
 	// The old private-repo sub-link must be gone (no nested link in the card).
 	if strings.Contains(body, "github.com/dtr387/CharacterMap") {
 		t.Error("repo sub-link should have been removed")
 	}
 
-	// The cover asset is served by the static handler from the embedded build.
-	recA := httptest.NewRecorder()
-	h.ServeHTTP(recA, httptest.NewRequest(http.MethodGet, "/static/images/child-of-light.jpg", nil))
-	if recA.Code != http.StatusOK {
-		t.Errorf("GET cover asset = %d, want 200", recA.Code)
-	}
-	if ct := recA.Header().Get("Content-Type"); !strings.Contains(ct, "image/jpeg") {
-		t.Errorf("cover content-type = %q, want image/jpeg", ct)
+	// The cover assets are served by the static handler from the embedded build.
+	for _, asset := range []string{
+		"/static/images/child-of-light.jpg",
+		"/static/images/charactermap.jpg",
+	} {
+		recA := httptest.NewRecorder()
+		h.ServeHTTP(recA, httptest.NewRequest(http.MethodGet, asset, nil))
+		if recA.Code != http.StatusOK {
+			t.Errorf("GET %s = %d, want 200", asset, recA.Code)
+		}
+		if ct := recA.Header().Get("Content-Type"); !strings.Contains(ct, "image/jpeg") {
+			t.Errorf("%s content-type = %q, want image/jpeg", asset, ct)
+		}
 	}
 }
