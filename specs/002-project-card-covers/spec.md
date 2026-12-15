@@ -107,10 +107,12 @@ clicking it opens https://www.royalroad.com/fiction/156542/child-of-light.
   projects that have one.
 - **FR-004**: When a project has no cover image, its card MUST render cleanly with
   no broken image and no empty image gap.
-- **FR-005**: A provided cover image MUST be displayed as-is — never cropped,
-  resized, retouched, generated, or otherwise edited by the system. If a provided
-  image is unsuitable (e.g., too large), the system MUST report this to the owner
-  rather than modify it.
+- **FR-005**: The system MUST NOT edit a provided cover image's content, swap it
+  for a different image, or generate one, and MUST NOT modify the source file. It
+  MAY fit the image to its container in presentation code (sizing, scaling,
+  `object-fit`, positioning) so it fits the card without breaking styling — per
+  constitution v1.3.0, Principle VI. (Amended 2026-12-14: display-time fitting is
+  allowed; earlier wording forbade all cropping.)
 - **FR-006**: A "Child of Light" project MUST be added that links to
   https://www.royalroad.com/fiction/156542/child-of-light and displays its cover
   image, provided by the owner as `content/child-of-light.jpg` (1146×1771, ~532 KB),

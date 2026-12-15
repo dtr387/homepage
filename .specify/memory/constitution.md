@@ -1,17 +1,19 @@
 <!--
 SYNC IMPACT REPORT
-Version change: 1.1.0 → 1.2.0
-Bump rationale: Added Principle VI (Provided Materials Are Used As-Is) — the system
-  never generates images and never edits owner-provided materials; unsuitable
-  assets are reported, not altered. MINOR: a new principle added; none removed or
-  redefined. (Prior 1.1.0 refined Principle III to proportional documentation.)
+Version change: 1.2.0 → 1.3.0
+Bump rationale: Principle VI refined — display-time fitting of a provided image in
+  code (CSS sizing/scaling/object-fit/positioning to fit a div or card) is now
+  ALLOWED; still forbidden: editing image content, replacing/changing an image, or
+  generating new images, and the source file is never modified. MINOR: materially
+  refined guidance; no principle removed. (1.2.0 added Principle VI; 1.1.0 refined
+  Principle III to proportional documentation.)
 Principles defined:
   - I. Spec-First Development (NON-NEGOTIABLE)
   - II. Mandatory Review Loop
   - III. Proportional Change Documentation (NON-NEGOTIABLE)
   - IV. Self-Documenting Code
   - V. Preserve Intent — Ask Before Repurposing
-  - VI. Provided Materials Are Used As-Is (NON-NEGOTIABLE)
+  - VI. Provided Materials: Content Unchanged, Display May Be Fitted (NON-NEGOTIABLE)
 Added sections: Core Principles; Technical Constraints; Development Workflow; Governance
 Removed sections: none
 Templates reviewed for consistency:
@@ -99,18 +101,22 @@ an incidental side effect of implementing something else.
 Rationale: callers depend on documented intent; repurposing silently breaks
 assumptions elsewhere in the system.
 
-### VI. Provided Materials Are Used As-Is (NON-NEGOTIABLE)
+### VI. Provided Materials: Content Unchanged, Display May Be Fitted (NON-NEGOTIABLE)
 
-The system MUST NOT generate images, and MUST NOT edit materials the owner
-provides — no cropping, resizing, retouching, recoloring, format conversion, or
-any other alteration of a provided image or asset. Provided materials are
-displayed or used exactly as given. If a provided asset is unsuitable (for
-example, too large, wrong aspect ratio, or wrong format), the system MUST report
-that to the owner and let them replace or resize it — it never alters the asset
-itself.
+The system MUST NOT generate new images, MUST NOT alter the content of a provided
+image (no retouching, recoloring, redrawing, or re-authoring), and MUST NOT change
+or swap a provided image for a different one. The source file is never modified.
 
-Rationale: the owner controls their own creative and visual materials; automated
-generation or editing risks misrepresenting or degrading them without consent.
+The system MAY fit a provided image to its container in presentation code (e.g.,
+CSS): sizing, scaling, cropping-to-fit via `object-fit`, or positioning it so it
+fits a div or card and does not break the styling. This is permitted because it
+changes only how the unmodified image is displayed, not the image itself. If an
+image still cannot be shown acceptably, report it to the owner rather than editing
+its content.
+
+Rationale: the owner controls their creative/visual content; the system may adapt
+how that content is laid out, but never changes the artwork itself or invents new
+imagery.
 
 ## Technical Constraints
 
@@ -166,4 +172,4 @@ document disagree, this document governs until deliberately reconciled.
   principles. Violations are either fixed or explicitly justified in the plan's
   Complexity Tracking before a push.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-14
+**Version**: 1.3.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-14
