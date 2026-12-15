@@ -143,7 +143,7 @@ h3 { font-size: 1.05rem; margin: 0; }
 .tag { background: var(--tag-bg); color: var(--accent-strong); padding: 4px 12px; border-radius: 999px; font-size: .82rem; }
 
 /* cards (projects) — grid fills the wider container; each card is a single link */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; align-items: start; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; align-items: start; }
 .card {
   display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--shadow); color: var(--text); text-decoration: none;
@@ -151,12 +151,20 @@ h3 { font-size: 1.05rem; margin: 0; }
 }
 .card:hover { transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
 .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* cover is a fixed-width side panel; the card's height is driven by the text
-   body, so the image never warps the card. The whole image is shown inside the
-   panel via object-fit: contain (letterboxed, nothing cropped), for any aspect
-   ratio (Principle VI allows display-time fitting). */
-.card-cover { position: relative; flex: 0 0 150px; align-self: stretch; overflow: hidden; }
-.card-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+/* cover is a fixed-width side panel on the card; see the .card-cover img note
+   below for how the image fills it without ever resizing the card. */
+.card-cover {
+  position: relative;
+  flex: 0 0 220px; align-self: stretch;
+  overflow: hidden; background: var(--bg); border-right: 1px solid var(--border);
+}
+/* The panel is a fixed-width box whose height follows the text body; the image
+   is absolute so it never changes the card size (no portrait/landscape warp),
+   and object-fit: cover makes it FILL the whole panel (no letterbox gaps). */
+.card-cover img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
 .card-body { flex: 1 1 auto; min-width: 0; padding: 22px; }
 .card h3 { color: var(--text); margin: 0; }
 .card p { color: var(--muted); margin: .6rem 0; }
@@ -185,6 +193,13 @@ h3 { font-size: 1.05rem; margin: 0; }
 @media (max-width: 720px) {
   .resume-entry { grid-template-columns: 1fr; gap: .25rem; }
   .resume-period { padding-top: 0; }
+  /* stack the cover on top at phone width: full-width image (far more legible)
+     with a definite height so it still can't warp the card */
+  .card { flex-direction: column; }
+  .card-cover {
+    flex: 0 0 auto; width: 100%; align-self: stretch; height: 190px;
+    border-right: none; border-bottom: 1px solid var(--border);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
