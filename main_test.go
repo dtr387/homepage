@@ -92,10 +92,10 @@ func TestEmbeddedProjectCards(t *testing.T) {
 	if !strings.Contains(body, `href="https://www.royalroad.com/fiction/156542/child-of-light"`) {
 		t.Error("Child of Light card link missing")
 	}
-	if !strings.Contains(body, `class="card-cover" src="/static/images/child-of-light.jpg"`) {
+	if !strings.Contains(body, `<span class="card-cover"><img src="/static/images/child-of-light.jpg"`) {
 		t.Error("Child of Light cover image missing")
 	}
-	if !strings.Contains(body, `class="card-cover" src="/static/images/charactermap.jpg"`) {
+	if !strings.Contains(body, `<span class="card-cover"><img src="/static/images/charactermap.jpg"`) {
 		t.Error("CharacterMap cover image missing")
 	}
 	// Both projects now have a cover.
