@@ -142,38 +142,59 @@ h3 { font-size: 1.05rem; margin: 0; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: .6rem 0 0; }
 .tag { background: var(--tag-bg); color: var(--accent-strong); padding: 4px 12px; border-radius: 999px; font-size: .82rem; }
 
-/* cards (projects) — grid fills the wider container; each card is a single link */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; align-items: start; }
+/* cards (projects) — one standardized, uniform-size component. Grid rows stretch
+   so every card in a row is the same height regardless of text length. */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; align-items: stretch; }
+/* The card is a positioned container (not a link). .card-link is a stretched
+   overlay that makes the whole card (incl. the image) open the project; the
+   action chips sit above it as independent controls — no nested <a>. */
 .card {
+  position: relative; height: 100%;
   display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  overflow: hidden; box-shadow: var(--shadow); color: var(--text); text-decoration: none;
+  overflow: hidden; box-shadow: var(--shadow); color: var(--text);
   transition: transform .12s ease, border-color .12s ease;
 }
-.card:hover { transform: translateY(-2px); border-color: var(--accent); text-decoration: none; }
-.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* cover is a fixed-width side panel on the card; see the .card-cover img note
-   below for how the image fills it without ever resizing the card. */
+.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+/* cover is a fixed-width side panel; the image fills it (object-fit: cover) and
+   is absolute so it never resizes the card (display-time fit only, Principle VI). */
 .card-cover {
   position: relative;
   flex: 0 0 220px; align-self: stretch;
   overflow: hidden; background: var(--bg); border-right: 1px solid var(--border);
 }
-/* The panel is a fixed-width box whose height follows the text body; the image
-   is absolute so it never changes the card size (no portrait/landscape warp),
-   and object-fit: cover makes it FILL the whole panel (no letterbox gaps). */
-.card-cover img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; display: block;
-}
-.card-body { flex: 1 1 auto; min-width: 0; padding: 22px; }
+.card-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-body { flex: 1 1 auto; min-width: 0; padding: 22px; display: flex; flex-direction: column; }
 .card h3 { color: var(--text); margin: 0; }
-.card p { color: var(--muted); margin: .6rem 0; }
+/* brief blurb, clamped so a longer description never makes the card taller */
+.card-blurb {
+  color: var(--muted); margin: .6rem 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+}
+/* action chips raised above the stretched link so they stay independently clickable */
+/* pointer-events:none lets clicks on the bar's empty gaps fall through to the
+   whole-card link; the chips themselves re-enable pointer events */
+.card-actions { position: relative; z-index: 2; pointer-events: none; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; padding-top: 14px; }
+.chip, .card-bubble {
+  pointer-events: auto;
+  display: inline-block; font-size: .8rem; line-height: 1.4; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); text-decoration: none;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.card-bubble { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+.card-bubble:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--accent-text); text-decoration: none; }
 .link-more { display: inline-block; margin-top: 16px; font-weight: 600; }
 
-/* status badges */
-.status { display: inline-block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em;
-  padding: 2px 9px; border-radius: 999px; background: var(--tag-bg); color: var(--accent-strong); vertical-align: middle; }
-.status-active { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent-strong); }
+/* project detail page */
+.project-detail { max-width: var(--maxw-wide); }
+.back-link { color: var(--muted); font-size: .95rem; }
+.project-head { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin: .5rem 0 1.5rem; }
+.project-cover { width: 320px; max-width: 100%; border-radius: var(--radius); border: 1px solid var(--border); object-fit: cover; display: block; }
+.project-head-text { flex: 1 1 260px; min-width: 0; }
+.project-about { max-width: var(--measure); }
+.project-about .credit { font-size: .9rem; margin-top: 1rem; }
+.project-links { justify-content: flex-start; }
 
 /* buttons + eyebrow (used by 404 and CTAs) */
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--accent); font-weight: 700; margin: 0; }
@@ -200,6 +221,8 @@ h3 { font-size: 1.05rem; margin: 0; }
     flex: 0 0 auto; width: 100%; align-self: stretch; height: 190px;
     border-right: none; border-bottom: 1px solid var(--border);
   }
+  .project-cover { width: 100%; }
+  .project-head { gap: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

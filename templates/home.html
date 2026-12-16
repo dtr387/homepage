@@ -51,16 +51,7 @@
 <section class="block container">
   <h2>Featured projects</h2>
   <div class="cards">
-    {{range .Featured}}
-    <a class="card" href="{{.URL}}" aria-label="{{.Title}}">
-      {{if .Cover}}<span class="card-cover"><img src="{{.Cover}}" alt="" loading="lazy"></span>{{end}}
-      <div class="card-body">
-        <h3>{{.Title}}</h3>
-        <p>{{.Description}}</p>
-        {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
-      </div>
-    </a>
-    {{end}}
+    {{range .Featured}}{{template "card" .}}{{end}}
   </div>
   <p><a class="link-more" href="/projects">All projects →</a></p>
 </section>

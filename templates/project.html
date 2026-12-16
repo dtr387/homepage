@@ -1,0 +1,27 @@
+{{define "title"}}{{.Project.Title}} — {{.Profile.Name}}{{end}}
+{{define "content"}}
+<article class="block container project-detail">
+  <p><a class="back-link" href="/projects">← Projects</a></p>
+  {{with .Project}}
+  <header class="project-head">
+    {{if .Cover}}<img class="project-cover" src="{{.Cover}}" alt="" loading="lazy">{{end}}
+    <div class="project-head-text">
+      <h1>{{.Title}}</h1>
+      {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
+    </div>
+  </header>
+
+  <div class="project-about">
+    {{if .About}}<p>{{.About}}</p>{{else}}<p>{{.Description}}</p>{{end}}
+    {{if .Credit}}<p class="credit muted">{{.Credit.Role}} by <a href="{{.Credit.URL}}" target="_blank" rel="noopener noreferrer">{{.Credit.Name}}</a></p>{{end}}
+  </div>
+
+  {{if or .URL (githubURL .Repo)}}
+  <div class="cta-row project-links">
+    {{if .URL}}<a class="btn btn-primary" href="{{.URL}}" target="_blank" rel="noopener noreferrer">Visit project</a>{{end}}
+    {{if githubURL .Repo}}<a class="btn btn-github" href="{{githubURL .Repo}}" target="_blank" rel="noopener noreferrer">GitHub</a>{{end}}
+  </div>
+  {{end}}
+  {{end}}
+</article>
+{{end}}

@@ -3,21 +3,23 @@
     {
       "slug": "charactermap",
       "title": "CharacterMap",
-      "description": "A map of character interactions, biases, personal views and descriptions. Built with React, Three.js, and TypeScript.",
+      "description": "A map of character interactions, biases, personal views and descriptions.",
+      "about": "A map of character interactions, biases, personal views and descriptions. Built with React, Three.js, and TypeScript.",
       "url": "https://map.dskrybe.com",
       "cover": "/static/images/charactermap.jpg",
+      "repo": "dtr387/CharacterMap",
       "tags": ["TypeScript", "React", "Three.js"],
-      "status": "active",
       "featured": true
     },
     {
       "slug": "child-of-light",
       "title": "Child of Light",
-      "description": "My fiction, published on Royal Road.",
+      "description": "Io's rather smart when it comes to tinkering with electronics, or solving complex equations.",
+      "about": "Io's rather smart when it comes to tinkering with electronics, or solving complex equations. Until her sudden and impromptu departure from her previous home, the barren planet creatively named Earth-3, she was multiple years ahead of her peers in all of her studies, though she was only average when it came to athletics. A mishap during her travels takes her to a magical world like that of one of her virtual reality games. Actually, she's pretty sure it is a video game, but everything feels so real she's not sure how it's possible. When she accidentally releases a dark god, that's when she really starts to wonder if there's any way she can log out. A sprinkle of chaos, a dash of delusion, one tablespoon of bad luck and two cups of an adventure the likes of which she never thought possible makes something that Io would like to call a disast—her life.",
       "url": "https://www.royalroad.com/fiction/156542/child-of-light",
       "cover": "/static/images/child-of-light.jpg",
-      "tags": ["Fiction", "Royal Road"],
-      "status": "active",
+      "credit": { "role": "Cover art", "name": "xanthua", "url": "https://x.com/xanthua" },
+      "tags": ["Sci-fi", "Action", "Adventure", "Female Lead"],
       "featured": false
     }
   ]

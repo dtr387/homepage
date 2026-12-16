@@ -18,7 +18,9 @@ import (
 	"github.com/dtr387/homepage/internal/site"
 )
 
-//go:embed templates
+// all: so the _card.html partial (underscore-prefixed, otherwise skipped by
+// embed) is included.
+//go:embed all:templates
 var templatesFS embed.FS
 
 //go:embed static

@@ -11,6 +11,7 @@ Usage:
 
 from __future__ import annotations
 
+import re
 import sys
 from urllib.parse import urlparse
 
@@ -23,7 +24,7 @@ from _content import (
     load_projects,
 )
 
-REQUIRED_PROJECT = ("slug", "title", "description", "url")
+REQUIRED_PROJECT = ("slug", "title", "description")  # url optional: no-url projects link to their detail page (FR-013)
 OK_URL_SCHEMES = {"http", "https", "mailto"}
 
 
@@ -76,6 +77,15 @@ def validate_projects(errors: list[str]) -> None:
                 errors.append(f"{where}: '{field}' is required")
         if proj.get("url"):
             _check_url(where, proj["url"], errors)
+        credit = proj.get("credit")
+        if credit is not None:
+            if not isinstance(credit, dict) or not all(credit.get(k) for k in ("role", "name", "url")):
+                errors.append(f"{where}: credit must have non-empty 'role', 'name', and 'url'")
+            elif credit.get("url"):
+                _check_url(f"{where} credit", credit["url"], errors)
+        repo = proj.get("repo")
+        if repo and not re.fullmatch(r"[^/\s]+/[^/\s]+", repo):
+            errors.append(f"{where}: repo {repo!r} should be in 'owner/name' form")
         slug = proj.get("slug")
         if slug:
             if slug in slugs:

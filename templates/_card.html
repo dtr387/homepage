@@ -1,0 +1,27 @@
+{{/*
+  "card" is the one standardized project card used by the home (featured) and
+  projects pages. Dot is a Project. .card-link is a stretched overlay (absolute,
+  z-index:1) that makes the whole card — including the cover image — open the
+  project's destination: its external URL in a new tab, or its own detail page
+  when it has no external URL (see primaryLink). It is first in the DOM so it
+  leads the card's tab order. The GitHub chip and the "Project page" bubble sit
+  in .card-actions above the overlay (z-index:2) as independent links — no <a>
+  is nested inside another <a>.
+*/}}
+{{define "card"}}
+<article class="card">
+  <a class="card-link" href="{{cardHref .}}" aria-label="{{.Title}}"{{if cardExternal .}} target="_blank" rel="noopener noreferrer"{{end}}></a>
+  {{if .Cover}}<span class="card-cover"><img src="{{.Cover}}" alt="" loading="lazy"></span>{{end}}
+  <div class="card-body">
+    <h3>{{.Title}}</h3>
+    {{if .Description}}<p class="card-blurb">{{.Description}}</p>{{end}}
+    {{if .Tags}}<ul class="tags">{{range .Tags}}<li class="tag">{{.}}</li>{{end}}</ul>{{end}}
+    {{if or (githubURL .Repo) (cardExternal .)}}
+    <div class="card-actions">
+      {{if githubURL .Repo}}<a class="chip chip-github" href="{{githubURL .Repo}}" target="_blank" rel="noopener noreferrer">GitHub</a>{{end}}
+      {{if cardExternal .}}<a class="card-bubble" href="/projects/{{.Slug}}">Project page</a>{{end}}
+    </div>
+    {{end}}
+  </div>
+</article>
+{{end}}

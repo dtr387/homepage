@@ -29,7 +29,7 @@ func TestEmbeddedHomeRenders(t *testing.T) {
 		`id="about"`,
 		"Cryptograph Studios",
 		"University of Kansas",
-		`<a class="card" href=`, // featured cards are whole-card links
+		`<a class="card-link" href=`, // featured cards are whole-card (stretched) links
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home page missing %q", want)
@@ -69,10 +69,10 @@ func TestEmbeddedHealthz(t *testing.T) {
 	}
 }
 
-// TestEmbeddedProjectCards checks the whole-card-link + cover-image behavior:
-// cards are single links, both the Child of Light and CharacterMap cards show
-// their cover and link to their destination, the removed repo sub-link is gone,
-// and the cover assets are served.
+// TestEmbeddedProjectCards checks the standardized card on /projects: whole-card
+// stretched link opening the external destination in a new tab, the "project
+// page" bubble to the detail page, the GitHub chip for the code project, covers
+// shown, no "Active" badge, and the cover assets served.
 func TestEmbeddedProjectCards(t *testing.T) {
 	h, err := newHandler(false)
 	if err != nil {
@@ -86,25 +86,33 @@ func TestEmbeddedProjectCards(t *testing.T) {
 	}
 	body := rec.Body.String()
 
-	if !strings.Contains(body, `<a class="card" href=`) {
-		t.Error("project cards are not rendered as single links")
+	// Cards are an <article> with a stretched primary link (no nested <a>).
+	if !strings.Contains(body, `<article class="card">`) {
+		t.Error("project cards are not rendered as standardized <article> cards")
 	}
-	if !strings.Contains(body, `href="https://www.royalroad.com/fiction/156542/child-of-light"`) {
-		t.Error("Child of Light card link missing")
+	if !strings.Contains(body, `class="card-link" href="https://www.royalroad.com/fiction/156542/child-of-light"`) {
+		t.Error("Child of Light whole-card link missing")
 	}
-	if !strings.Contains(body, `<span class="card-cover"><img src="/static/images/child-of-light.jpg"`) {
-		t.Error("Child of Light cover image missing")
+	// external card links open in a new tab, safely
+	if !strings.Contains(body, `rel="noopener noreferrer"`) {
+		t.Error("external links should carry rel=\"noopener noreferrer\"")
 	}
-	if !strings.Contains(body, `<span class="card-cover"><img src="/static/images/charactermap.jpg"`) {
-		t.Error("CharacterMap cover image missing")
+	// The "project page" bubble opens each project's detail page.
+	for _, slug := range []string{"charactermap", "child-of-light"} {
+		if !strings.Contains(body, `<a class="card-bubble" href="/projects/`+slug+`">`) {
+			t.Errorf("project page bubble for %q missing", slug)
+		}
 	}
-	// Both projects now have a cover.
+	// Code project shows a GitHub chip; no "Active" status anywhere.
+	if !strings.Contains(body, `class="chip chip-github" href="https://github.com/dtr387/CharacterMap"`) {
+		t.Error("CharacterMap GitHub chip missing")
+	}
+	if strings.Contains(body, "status-active") {
+		t.Error("the removed Active status badge is still present")
+	}
+	// Both covers present.
 	if n := strings.Count(body, "card-cover"); n != 2 {
 		t.Errorf("want exactly 2 cover images on /projects, got %d", n)
-	}
-	// The old private-repo sub-link must be gone (no nested link in the card).
-	if strings.Contains(body, "github.com/dtr387/CharacterMap") {
-		t.Error("repo sub-link should have been removed")
 	}
 
 	// The cover assets are served by the static handler from the embedded build.
@@ -121,4 +129,89 @@ func TestEmbeddedProjectCards(t *testing.T) {
 			t.Errorf("%s content-type = %q, want image/jpeg", asset, ct)
 		}
 	}
+}
+
+// TestEmbeddedProjectDetail covers the detail route: each project's page renders
+// with its verbose text and a back link; an unknown slug returns 404.
+func TestEmbeddedProjectDetail(t *testing.T) {
+	h, err := newHandler(false)
+	if err != nil {
+		t.Fatalf("newHandler: %v", err)
+	}
+
+	cm := getBody(t, h, "/projects/charactermap")
+	if cm.Code != http.StatusOK {
+		t.Fatalf("GET /projects/charactermap = %d, want 200", cm.Code)
+	}
+	for _, want := range []string{
+		"CharacterMap",
+		"Built with React, Three.js, and TypeScript.", // the verbose About text
+		`class="back-link" href="/projects"`,          // back link (scoped, not the nav link)
+		"https://github.com/dtr387/CharacterMap",      // GitHub link
+	} {
+		if !strings.Contains(cm.body, want) {
+			t.Errorf("charactermap detail missing %q", want)
+		}
+	}
+
+	col := getBody(t, h, "/projects/child-of-light")
+	if col.Code != http.StatusOK {
+		t.Fatalf("GET /projects/child-of-light = %d, want 200", col.Code)
+	}
+	for _, want := range []string{
+		"releases a dark god",                       // from the owner's synopsis
+		"Cover art by",                              // credit label
+		`href="https://x.com/xanthua"`,              // xanthua link
+	} {
+		if !strings.Contains(col.body, want) {
+			t.Errorf("child-of-light detail missing %q", want)
+		}
+	}
+
+	nf := getBody(t, h, "/projects/nope")
+	if nf.Code != http.StatusNotFound {
+		t.Errorf("GET /projects/nope = %d, want 404", nf.Code)
+	}
+}
+
+// TestEmbeddedTagsAndContent checks the tag/content changes: Child of Light's
+// new tags (and not the old ones), no GitHub link on the fiction, and the
+// GitHub link present for the code project.
+func TestEmbeddedTagsAndContent(t *testing.T) {
+	h, err := newHandler(false)
+	if err != nil {
+		t.Fatalf("newHandler: %v", err)
+	}
+	col := getBody(t, h, "/projects/child-of-light")
+
+	for _, want := range []string{"Sci-fi", "Action", "Adventure", "Female Lead"} {
+		if !strings.Contains(col.body, want) {
+			t.Errorf("child-of-light missing tag %q", want)
+		}
+	}
+	for _, gone := range []string{">Fiction<", ">Royal Road<"} {
+		if strings.Contains(col.body, gone) {
+			t.Errorf("child-of-light still shows retired tag %q", gone)
+		}
+	}
+	// A non-code project shows no project GitHub link (chip or button). The
+	// site-wide nav GitHub profile link is unclassed, so "-github" is unique to
+	// a project's own GitHub control.
+	if strings.Contains(col.body, "-github") {
+		t.Error("child-of-light (non-code) should have no project GitHub link")
+	}
+}
+
+// bodyRecorder bundles an HTTP status with the response body for brevity.
+type bodyRecorder struct {
+	Code int
+	body string
+}
+
+// getBody issues a GET and returns the status + body.
+func getBody(t *testing.T, h http.Handler, path string) bodyRecorder {
+	t.Helper()
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+	return bodyRecorder{Code: rec.Code, body: rec.Body.String()}
 }
